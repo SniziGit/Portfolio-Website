@@ -365,6 +365,8 @@ main {
   justify-content: center;
   position: relative;
   overflow: hidden;
+  transition: transform 0.3s ease;
+  background-color: #1a1a1a;
 }
 
 .project-card-thumbnail::after {
@@ -383,15 +385,19 @@ main {
   opacity: 1;
 }
 
-.project-card-thumbnail video {
+.project-card-thumbnail video,
+.project-card-thumbnail iframe {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  border: none;
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
-.project-card:hover .project-card-thumbnail video {
-  transform: scale(1.1);
+.project-card:hover .project-card-thumbnail {
+  transform: scale(1.05);
 }
 
 .project-card-content {
@@ -621,12 +627,20 @@ main {
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
+  background: #000;
 }
 
 .project-detail-media video,
 .project-detail-media iframe {
   width: 100%;
   display: block;
+  border-radius: 8px;
+  min-height: 315px;
+}
+
+.project-detail-media iframe {
+  aspect-ratio: 16 / 9;
+  height: auto;
 }
 
 .project-detail-content {
