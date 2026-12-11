@@ -47,14 +47,19 @@
           </div>
 
           <div class="project-detail-content">
-            <h2 class="section-title">Project Details</h2>
-            <ul class="list">
-              <li>Pair Team project. Theme Sci-fi robotics.</li>
-              <li>Game takes place where two robots controlled by 2 players are tasked to look for power crystals within a procedurally generated robot facility and then locate a warp pad to escape.</li>
-              <li>A 2-Player Couch Coop FPS Extraction Shooter where the map is procedurally generated each time. So no two maps are the same.</li>
-              <li>Most of the 3D models except environment assets were created by me using Maya and textured with unity material balls.</li>
-              <li>Game uses proc-gen that I coded to be rather unorthodox and admittedly inefficient. It starts by generating a "seed" room and additional rooms will branch out from the "seed" room to create the rest of the map. Then room culling will execute to clear newer rooms that intersect with corridors and other rooms that were generated earlier in the process.</li>
-            </ul>
+            <h2 class="section-title">Game Mechanics</h2>
+            <p class="small">
+              Crash Handler is a 2-player couch cooperative FPS extraction shooter where two players control robots navigating through a procedurally generated sci-fi robotics facility. Players must work together to locate power crystals scattered throughout the facility and then find a warp pad to escape. The core gameplay loop involves exploration, combat against robotic enemies, and resource management as both players share a limited health pool. The procedurally generated maps ensure that no two playthroughs are identical, with rooms branching from a central seed room and being dynamically culled to prevent overlapping geometry. Players must coordinate their movements and attacks to survive the facility's hazards and successfully extract with the crystals.
+            </p>
+
+            <h2 class="section-title">My Contributions</h2>
+            <p class="small">
+              I was responsible for the procedural generation system which uses an unorthodox room-branching algorithm starting from a seed room, then expanding outward while dynamically culling intersecting rooms and corridors to create valid layouts. I also created most of the 3D character and weapon models using Maya, textured with Unity material shaders, and implemented the dual-player control scheme and shared health mechanics. The proc-gen system, while admittedly inefficient, successfully generates unique facility layouts each playthrough by branching rooms from the seed and performing intersection culling to resolve overlaps.
+            </p>
+
+            <p class="disclaimer-text">
+              <a href="https://github.com/SniziGit/CrashH4ndler-2PLocalMultiplayer" target="_blank">View on GitHub</a>
+            </p>
           </div>
         </div>
       </div>

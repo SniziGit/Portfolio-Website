@@ -39,6 +39,7 @@
 .project-card:nth-child(6) { animation-delay: 0.6s; }
 .project-card:nth-child(7) { animation-delay: 0.7s; }
 .project-card:nth-child(8) { animation-delay: 0.8s; }
+.project-card:nth-child(9) { animation-delay: 0.9s; }
 
 .project-card:hover {
   transform: translateY(-10px) scale(1.02);
