@@ -1,0 +1,110 @@
+/* ===================================
+   LAYOUT CSS
+   Container, grid, spacing
+   =================================== */
+
+.container {
+  width: min(1100px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+main {
+  padding: 40px 0 60px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.grid > * {
+  grid-column: span 12;
+}
+
+@media (min-width: 900px) {
+  .grid .span-7 {
+    grid-column: span 7;
+  }
+
+  .grid .span-5 {
+    grid-column: span 5;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    height: 45vh;
+    min-height: 300px;
+    border-radius: 16px;
+  }
+
+  .hero-content {
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+  }
+
+  .hero-title .h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .nav {
+    gap: 4px;
+  }
+
+  .nav a {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  .card {
+    padding: 20px;
+    border-radius: 14px;
+  }
+}
+
+/* Project layout */
+.project {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+#website.project {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.project-website {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.project-media {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .project {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Footer */
+.footer {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 40px;
+}

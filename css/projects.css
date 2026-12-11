@@ -1,0 +1,208 @@
+/* ===================================
+   PROJECTS CSS
+   Project cards and detail pages
+   =================================== */
+
+/* Project Grid Wall */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Project Card */
+.project-card {
+  background: var(--panel-gradient);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+  backdrop-filter: blur(10px);
+}
+
+.project-card:nth-child(1) { animation-delay: 0.1s; }
+.project-card:nth-child(2) { animation-delay: 0.2s; }
+.project-card:nth-child(3) { animation-delay: 0.3s; }
+.project-card:nth-child(4) { animation-delay: 0.4s; }
+.project-card:nth-child(5) { animation-delay: 0.5s; }
+.project-card:nth-child(6) { animation-delay: 0.6s; }
+.project-card:nth-child(7) { animation-delay: 0.7s; }
+.project-card:nth-child(8) { animation-delay: 0.8s; }
+
+.project-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 25px 50px var(--shadow-lg), 0 0 30px var(--accent-glow);
+  border-color: var(--accent);
+}
+
+.project-card-thumbnail {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: linear-gradient(135deg, rgba(26, 22, 20, 0.5) 0%, rgba(15, 15, 18, 0.8) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  background-color: #0f0f12;
+}
+
+.project-card-thumbnail::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(15, 15, 18, 0.6) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover .project-card-thumbnail::after {
+  opacity: 1;
+}
+
+.project-card-thumbnail video,
+.project-card-thumbnail iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.project-card:hover .project-card-thumbnail {
+  transform: scale(1.05);
+}
+
+.project-card-content {
+  padding: 20px;
+}
+
+.project-card-arrow {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  background: rgba(201, 166, 122, 0.2);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.project-card:hover .project-card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+  background: rgba(201, 166, 122, 0.3);
+}
+
+.project-card-arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--accent);
+}
+
+/* Project Detail Page */
+.project-detail-header {
+  margin-bottom: 28px;
+}
+
+.project-detail-media {
+  margin: 24px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+  box-shadow: 0 10px 40px var(--shadow);
+}
+
+.project-detail-media video,
+.project-detail-media iframe {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+  min-height: 315px;
+}
+
+.project-detail-media iframe {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+/* Iframe wrapper for scaled previews */
+.iframe-wrapper {
+  width: 100%;
+  max-width: 100%;
+  height: 800px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin: 0 auto;
+  position: relative;
+  background: #000;
+}
+
+.iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 12px;
+  transform-origin: top left;
+}
+
+/* Scale iframe to fit within container */
+.iframe-wrapper .iframe {
+  transform: scale(0.65);
+  width: 154%; /* 100% / 0.65 */
+  height: 154%;
+}
+
+@media (min-width: 900px) {
+  .iframe-wrapper .iframe {
+    transform: scale(0.75);
+    width: 133%; /* 100% / 0.75 */
+    height: 133%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .iframe-wrapper .iframe {
+    transform: scale(0.85);
+    width: 118%; /* 100% / 0.85 */
+    height: 118%;
+  }
+}
+
+.project-media video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}

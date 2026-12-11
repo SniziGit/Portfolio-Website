@@ -290,35 +290,49 @@ main {
 
 /* wrapper that hides scrollbars */
 .iframe-wrapper {
-  width: 851px;   /* 1080 * 0.8 */
-  height: 563px;  /* 720 * 0.8 */
+  width: 100%;
+  max-width: 100%;
+  height: 800px;
   overflow: hidden;
   border-radius: 12px;
   border: 1px solid var(--border);
-  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  background: #000;
 }
 
-@media (max-width: 900px) {
-  .iframe-wrapper {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-  }
-
-  .iframe {
-    width: 100%;
-    height: 100%;
-    transform: none;
-  }
-}
-
-/* scale the iframe instead */
 .iframe {
-  width: 1080px;
-  height: 720px;
-  transform: scale(0.8);
-  transform-origin: top left;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   border: none;
+  border-radius: 12px;
+  transform-origin: top left;
+}
+
+/* Scale iframe to fit within container */
+.iframe-wrapper .iframe {
+  transform: scale(0.65);
+  width: 154%; /* 100% / 0.65 */
+  height: 154%;
+}
+
+@media (min-width: 900px) {
+  .iframe-wrapper .iframe {
+    transform: scale(0.75);
+    width: 133%; /* 100% / 0.75 */
+    height: 133%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .iframe-wrapper .iframe {
+    transform: scale(0.85);
+    width: 118%; /* 100% / 0.85 */
+    height: 118%;
+  }
 }
 @media (min-width: 900px) {
   .project {
@@ -438,14 +452,6 @@ main {
   border-radius: 12px;
 }
 
-
-.iframe {
-  width: 1080px;
-  height: 720px;
-  display: block;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
 
 /* Project Grid Wall */
 .projects-grid {
