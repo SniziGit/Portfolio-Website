@@ -58,6 +58,16 @@
               This was a solo project where I developed the entire game including the procedural generation system that creates the 3D cube map with customizable bounds. I implemented the map rotation mechanic as a creative solution to the camera movement restriction, the audio-based bomb detection system, and the move management system with power-ups. During this project, I also began developing TypewriterSequence, a Unity package for dialogue and UI sequencing that I continue to work on separately. The game's Macintosh-inspired visual theme and terminal interface were also designed by me to create a cohesive retro-futuristic aesthetic.
             </p>
 
+            <h2 class="section-title">Map Rotation Mechanic</h2>
+            <p class="small">
+              When faced with a project limitation that prevented camera movement, I developed an innovative solution by rotating the entire 3D map instead of the camera. This required implementing quaternion-based rotation transformations that allow players to view the cube structure from all angles while maintaining a fixed camera position. The rotation system smoothly interpolates between angles using the shortest path, preventing disorientation during rapid reorientation. This mechanic not only solved the technical constraint but became a core gameplay element, as players must mentally reconstruct the 3D space from multiple perspectives to locate bombs efficiently, adding a unique spatial reasoning challenge to the puzzle experience.
+            </p>
+
+            <h2 class="section-title">Procedural Generation with Customizable Bounds</h2>
+            <p class="small">
+              The procedural generation system I developed creates the 3D cube puzzle map with player-definable bounds through a level select menu. The system uses randomized algorithms to determine bomb placement within the specified grid dimensions, ensuring each puzzle is solvable while maintaining difficulty scaling. Players can adjust the cube size and complexity through the menu interface, with the generation algorithm dynamically adjusting bomb density and move allowances based on the selected bounds. This creates a scalable difficulty system where players can choose between quick casual puzzles or complex challenges, all generated algorithmically without the need for hand-crafted levels.
+            </p>
+
             <p class="disclaimer-text">
               <a href="https://github.com/SniziGit/GalaxyDefusers-3DPuzzleGame" target="_blank">View on GitHub</a>
             </p>

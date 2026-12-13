@@ -58,6 +58,16 @@
               This solo VR project was developed using a modified version of the school's VR package based on Google's VR SDK, allowing the game to be emulated on PC for testing. I created the environment using Unity asset store assets, then captured 360-degree panoramic images of each room using a school-provided package to create the VR spaces. The UI design emphasizes minimalism with worldspace menus and pause screens to maintain player immersion without breaking the VR experience. I also developed a custom script that extrudes 2D sprites into 3D meshes for in-game text, allowing for dynamic 3D text elements without needing external 3D modeling for every text instance.
             </p>
 
+            <h2 class="section-title">VR 360 Panoramic Implementation</h2>
+            <p class="small">
+              The VR environment implementation uses 360-degree panoramic spherical textures to create immersive room-scale spaces. Each room in the game was first built using standard Unity assets, then rendered as a 360 panoramic image using a specialized capture package. These panoramic images are mapped to spherical meshes in the VR environment, allowing players to look around freely and experience the space as if physically present. This approach provided a balance between performance and visual quality, as it renders a single texture rather than real-time geometry while still providing full spatial presence. The panoramic system also allowed for rapid iteration on room designs, as changes could be made in the standard editor and re-captured without modifying VR-specific code.
+            </p>
+
+            <h2 class="section-title">3D Text Extrusion Script</h2>
+            <p class="small">
+              I developed a custom Unity script that programmatically extrudes 2D sprite assets into 3D meshes, creating volumetric text for in-game UI and environmental signage. The script analyzes the alpha channel of a 2D sprite to determine the shape, then generates geometry by extruding the visible pixels along a specified depth axis with configurable bevel and smoothing parameters. This procedural approach allows for dynamic text changes at runtime without needing pre-modeled 3D text assets, reducing asset pipeline complexity and enabling content creators to use familiar 2D sprite workflows while achieving 3D visual results. The system supports real-time text updates and can be applied to any sprite-based text, making it a versatile tool for VR environments where 3D UI elements are essential for spatial context.
+            </p>
+
             <p class="disclaimer-text">
               <a href="https://github.com/SniziGit/BomWorks-Co.-Game" target="_blank">View on GitHub</a>
             </p>

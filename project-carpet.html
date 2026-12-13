@@ -58,6 +58,26 @@
               For this ongoing project, I developed the procedural terrain generation system using Perlin noise to create natural-looking landscapes with varied elevation and terrain features. I implemented the inventory system using Unity ScriptableObjects to create randomized loot tables that determine item spawns and rarities throughout the world. To ensure the game runs smoothly with large procedurally generated environments, I implemented Level of Detail (LOD) management and chunk loading/unloading systems that dynamically load and unload terrain chunks based on player position, optimizing memory usage and rendering performance for a seamless open-world experience.
             </p>
 
+            <h2 class="section-title">Perlin Noise Terrain Generation</h2>
+            <p class="small">
+              I used Perlin noise to generate natural-looking terrain instead of random height maps, which usually look artificial. By layering different noise frequencies together, the terrain gets rolling hills and valleys that feel organic. Every playthrough gives you a completely different world layout, but the geography always stays navigable. This works great for the survival-extraction gameplay since terrain actually matters - you can use hills for cover or avoid valleys that might be dangerous.
+            </p>
+
+            <h2 class="section-title">ScriptableObject Loot Tables</h2>
+            <p class="small">
+              I built a loot system using Unity ScriptableObjects that makes it easy to set up what items drop where. Each loot table lists possible items with their rarity and drop chances, so designers can tweak drops without touching any code. The system handles all the random weighted selection during gameplay, and you can even nest loot tables for more complex scenarios. This means players always find different items each time they play, which keeps the progression feeling fresh and rewarding.
+            </p>
+
+            <h2 class="section-title">Chunk-Based Loading System</h2>
+            <p class="small">
+              To handle huge worlds without killing performance, I split the world into grid chunks that load and unload as you move around. The game only keeps chunks near you in memory and unloads the rest, which drastically reduces RAM usage. I used coordinate-based lookups to quickly figure out which chunks need loading, and made the loading asynchronous so you don't get frame drops when new chunks appear. This approach means the world can be practically infinite since the game generates and loads chunks on the fly.
+            </p>
+
+            <h2 class="section-title">Level of Detail Management</h2>
+            <p class="small">
+              I also added LOD (Level of Detail) so distant terrain renders with simpler meshes and lower-res textures while nearby areas stay sharp. This way the game doesn't waste resources rendering details you can barely see. The transitions between detail levels are smooth so you don't notice them happening. This optimization massively improves frame rates and lets you see further into the distance without sacrificing quality where it actually matters - right around your character.
+            </p>
+
             <p class="disclaimer-text">
               <a href="https://github.com/SniziGit/SiriusGame" target="_blank">View on GitHub</a>
             </p>

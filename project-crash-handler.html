@@ -58,6 +58,12 @@
               I was responsible for the procedural generation system which uses an unorthodox room-branching algorithm starting from a seed room, then expanding outward while dynamically culling intersecting rooms and corridors to create valid layouts. I also created most of the 3D character and weapon models using Maya, textured with Unity material shaders, and implemented the dual-player control scheme and shared health mechanics. The proc-gen system, while admittedly inefficient, successfully generates unique facility layouts each playthrough by branching rooms from the seed and performing intersection culling to resolve overlaps.
             </p>
 
+            <h2 class="section-title">Map Generation</h2>
+            <img src="assets/DevPic/CrashHandlerMapGen.gif" alt="Map Generation Visualization" style="width: 100%; border-radius: 12px; margin: 16px 0;">
+            <p class="small">
+              The procedural map generation system I developed for Crash Handler creates unique facility layouts by starting with a central seed room and branching additional rooms outward in multiple directions. Each branch creates corridors connecting to new rooms, and the process continues recursively until the desired map size is reached. To resolve overlaps where newly generated rooms intersect with existing geometry, a culling system removes intersecting sections while preserving connectivity. This approach, while not the most efficient algorithmically, reliably produces varied and navigable facility layouts for each playthrough, ensuring that players never encounter the same map twice while maintaining valid gameplay spaces.
+            </p>
+
             <p class="disclaimer-text">
               <a href="https://github.com/SniziGit/CrashH4ndler-2PLocalMultiplayer" target="_blank">View on GitHub</a>
             </p>
